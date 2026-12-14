@@ -99,7 +99,7 @@ async function main() {
   lines.push(baselineJson);
   lines.push("```");
   lines.push("");
-  const checker = input("checker_url", "https://structlabs-spoof-checker.pages.dev");
+  const checker = input("checker_url", "https://structlabs-spoof-checker.pages.dev/?utm_source=github_action");
   lines.push("");
   lines.push(`Public checker: ${checker}`);
   lines.push("");

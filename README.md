@@ -37,9 +37,29 @@ jobs:
 | `dkim_selectors` | `default,google,selector1,selector2,k1` | Selectors to probe. |
 | `baseline` | empty | Path to a committed JSON baseline. |
 | `fail_on` | `none` | `none`, `warn` or `fail`. |
-| `checker_url` | `https://structlabs-spoof-checker.pages.dev` | Link shown in the job summary. |
+| `checker_url` | `https://structlabs-spoof-checker.pages.dev/?utm_source=github_action` | Link shown in the job summary. |
 
 ## Output
+
+The job summary contains a table like this (illustrative values, not a live domain):
+
+```markdown
+## DMARC Drift Action
+
+Checked **2** domain(s) at 2026-12-14T06:00:00.000Z. Rule set `action-2026.1`.
+
+| Domain | Grade | Score | SPF | DMARC | DKIM selectors |
+| --- | --- | --- | --- | --- | --- |
+| example.com | C | 32 | present | p=none | google |
+| example.org | A | 0 | present | p=reject | selector1 |
+
+### Baseline drift
+- **example.com** dmarc: `v=DMARC1; p=reject; rua=mailto:dmarc@example.com` → `v=DMARC1; p=none; rua=mailto:dmarc@example.com`
+- **example.com** score: `0` → `32`
+
+### Baseline JSON
+Save this block as the baseline input for the next run.
+```
 
 - A markdown table with grade, score, SPF, DMARC and DKIM selectors in the job summary.
 - A baseline drift section when a record or the score changed.
@@ -65,7 +85,15 @@ Run once with `fail_on: none`, copy the **Baseline JSON** block from the job sum
 
 The action reads public DNS only. It does not send mail, does not need credentials, and gives a
 point-in-time observation, not a security guarantee. Check a domain in the browser with the
-[free public checker](https://structlabs-spoof-checker.pages.dev).
+[free public checker](https://structlabs-spoof-checker.pages.dev/?utm_source=github_action).
+
+## Need the daily watch?
+
+The action runs when your workflow runs. The paid monitor checks every day and sends one webhook
+alert when a watched SPF, DKIM, DMARC, MX or BIMI record changes. Plans start at HK$149/mo
+(≈ US$19) for 10 domains.
+
+[See the monitor plans](https://structlabs-spoof-checker.pages.dev/?utm_source=github_action#pricing)
 
 ## Versioning
 
