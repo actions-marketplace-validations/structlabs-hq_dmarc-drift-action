@@ -37,7 +37,7 @@ jobs:
 | `dkim_selectors` | `default,google,selector1,selector2,k1` | Selectors to probe. |
 | `baseline` | empty | Path to a committed JSON baseline. |
 | `fail_on` | `none` | `none`, `warn` or `fail`. |
-| `checker_url` | `https://structlabs-spoof-checker.pages.dev/?utm_source=github_action` | Link shown in the job summary. |
+| `checker_url` | `https://dmarc.structlabs.dev/?utm_source=github_action` | Link shown in the job summary. |
 
 ## Output
 
@@ -85,7 +85,7 @@ Run once with `fail_on: none`, copy the **Baseline JSON** block from the job sum
 
 The action reads public DNS only. It does not send mail, does not need credentials, and gives a
 point-in-time observation, not a security guarantee. Check a domain in the browser with the
-[free public checker](https://structlabs-spoof-checker.pages.dev/?utm_source=github_action).
+[free public checker](https://dmarc.structlabs.dev/?utm_source=github_action).
 
 ## Need the daily watch?
 
@@ -93,7 +93,15 @@ The action runs when your workflow runs. The paid monitor checks every day and s
 alert when a watched SPF, DKIM, DMARC, MX or BIMI record changes. Plans start at HK$149/mo
 (≈ US$19) for 10 domains.
 
-[See the monitor plans](https://structlabs-spoof-checker.pages.dev/?utm_source=github_action#pricing)
+[See the monitor plans](https://dmarc.structlabs.dev/?utm_source=github_action#pricing)
+
+## Need a one-time Fix Pack?
+
+For domains graded C, D, E or F, the live checker shows the one-time Deterministic DMARC Fix Pack
+card directly below the grade, in the form `Fix <domain> Now - HK$149 (~US$19) One-Time Fix Pack.`
+The same card appears on eligible [public report pages](https://dmarc.structlabs.dev/reports). Run the
+[free DMARC checker](https://dmarc.structlabs.dev/?utm_source=github_action) to see the Fix Pack
+card when your domain qualifies.
 
 ## Versioning
 

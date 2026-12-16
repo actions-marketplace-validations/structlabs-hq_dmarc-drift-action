@@ -24,7 +24,7 @@ inputs:
   checker_url:
     description: Optional public checker link shown in the summary.
     required: false
-    default: "https://structlabs-spoof-checker.pages.dev/?utm_source=github_action"
+    default: "https://dmarc.structlabs.dev/?utm_source=github_action"
 
 runs:
   using: node20

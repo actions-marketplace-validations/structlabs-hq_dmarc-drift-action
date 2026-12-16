@@ -95,3 +95,21 @@ test("invalid domain exits 2 before the audit loop", async () => {
   });
   assert.equal(run.status, 2);
 });
+
+test("public checker and Fix Pack links use dmarc.structlabs.dev", async () => {
+  const { readFileSync } = await import("node:fs");
+  const root = new URL("..", import.meta.url).pathname;
+  const readme = readFileSync(`${root}README.md`, "utf8");
+  const action = readFileSync(`${root}action.yml`, "utf8");
+  const source = readFileSync(`${root}src/index.js`, "utf8");
+  for (const text of [readme, action, source]) {
+    assert.ok(!text.includes("structlabs-spoof-checker.pages.dev"));
+  }
+  assert.ok(action.includes('default: "https://dmarc.structlabs.dev/?utm_source=github_action"'));
+  assert.ok(source.includes('"https://dmarc.structlabs.dev/?utm_source=github_action"'));
+  assert.ok(readme.includes("https://dmarc.structlabs.dev/?utm_source=github_action"));
+  assert.ok(readme.includes("https://dmarc.structlabs.dev/?utm_source=github_action#pricing"));
+  assert.ok(readme.includes("One-Time Fix Pack"));
+  assert.ok(readme.includes("HK$149"));
+  assert.ok(readme.includes("https://dmarc.structlabs.dev/reports"));
+});
